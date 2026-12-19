@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="LifePilot AI｜智慧生活規劃助理，整合課業、運動、工作、社交與日常任務。">
+<title>LifePilot AI — 讓生活更有方向</title>
+<style>
+:root{
+  --bg:#f5f4ee;--paper:#fffefa;--ink:#292a25;--muted:#77786e;
+  --line:#dfded4;--olive:#73785d;--olive-pale:#e9eadf;
+  --clay:#ad7057;--clay-pale:#f2e7e0;--green:#526c5b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+button,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.logo-mark{width:34px;height:34px;border:1.5px solid var(--olive);border-radius:50%;display:grid;place-items:center;color:var(--olive);font-size:18px}
+.navlinks{display:flex;gap:27px;font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--ink)}
+.nav-cta{border:1px solid var(--ink);padding:8px 15px;border-radius:3px;font-size:12px}
+.hero{padding:86px 0 76px;display:grid;grid-template-columns:1.06fr .94fr;gap:55px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.16em;font-weight:800;color:var(--olive);text-transform:uppercase}
+h1{font-size:clamp(43px,6vw,70px);line-height:1.13;letter-spacing:-.06em;margin:18px 0 22px;font-weight:760}
+h1 em{font-style:normal;color:var(--olive)}
+.lead{max-width:500px;color:#66675e;font-size:16px}
+.hero-actions{display:flex;align-items:center;gap:18px;margin-top:30px}
+.primary{display:inline-flex;align-items:center;justify-content:center;background:var(--olive);color:white;border:1px solid var(--olive);padding:12px 20px;border-radius:3px;font-size:13px;font-weight:700;transition:.2s}
+.primary:hover{background:#60664d}
+.text-link{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:3px}
+.hero-note{margin-top:32px;font-size:11px;color:var(--muted)}
+.preview{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:5px;box-shadow:0 20px 55px #37382b0c;transform:rotate(1deg)}
+.preview-top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.preview-top b{font-size:13px}.pill{font-size:10px;color:var(--green);background:#e7eee7;padding:4px 8px;border-radius:20px}
+.preview-date{font-size:11px;color:var(--muted);margin:18px 0 12px}
+.event{display:grid;grid-template-columns:58px 1fr 9px;gap:12px;padding:12px 0;border-bottom:1px solid #eeede6;align-items:center}
+.event time{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.event strong{display:block;font-size:12px;font-weight:700}
+.event small{font-size:10px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--olive)}
+.dot.clay{background:var(--clay)}.dot.green{background:var(--green)}
+.preview-foot{display:flex;justify-content:space-between;margin-top:16px;font-size:10px;color:var(--muted)}
+.section{padding:68px 0;border-top:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:27px}
+.overline{font-size:10px;letter-spacing:.15em;color:var(--clay);font-weight:800}
+h2{font-size:30px;letter-spacing:-.045em;margin:5px 0 0;line-height:1.3}
+.section-desc{max-width:420px;font-size:13px;color:var(--muted);margin:0}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{background:var(--paper);border:1px solid var(--line);padding:22px;min-height:160px}
+.feature-num{font-size:10px;color:var(--clay);font-weight:800;letter-spacing:.12em}
+.feature h3{font-size:17px;margin:13px 0 7px}
+.feature p{font-size:12px;color:var(--muted);margin:0}
+.categories{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.category{border:1px solid var(--line);background:#ffffff80;padding:8px 13px;font-size:12px;color:#55564e;border-radius:2px}
+.category span{color:var(--olive);margin-right:7px}
+.workflow{display:grid;grid-template-columns:1fr 35px 1fr;gap:12px;align-items:stretch}
+.step{background:var(--olive-pale);padding:25px;border-radius:3px}
+.step.second{background:var(--clay-pale)}
+.step-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--olive)}
+.second .step-label{color:var(--clay)}
+.step h3{font-size:23px;margin:6px 0}
+.step p{font-size:13px;color:#66675e;margin:0}
+.step ul{font-size:12px;color:#56574f;padding-left:18px;margin:15px 0 0}
+.step-arrow{display:grid;place-items:center;color:var(--muted);font-size:22px}
+.demo-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:15px;align-items:start}
+.input-card,.result-card{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:4px}
+.input-card h3,.result-card h3{font-size:16px;margin:0 0 5px}
+.sub{font-size:11px;color:var(--muted);margin:0 0 17px}
+textarea{width:100%;resize:vertical;min-height:145px;background:#fbfaf5;border:1px solid var(--line);border-radius:3px;padding:13px;color:var(--ink);font-size:13px;outline:none}
+textarea:focus{border-color:var(--olive)}
+.examples{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 16px}
+.example-btn{border:1px solid var(--line);background:transparent;padding:6px 9px;font-size:10px;color:var(--muted);border-radius:2px}
+.example-btn:hover{border-color:var(--olive);color:var(--olive)}
+.run{width:100%;border:0;background:var(--olive);color:white;padding:12px;border-radius:3px;font-size:12px;font-weight:700}
+.disclaimer{font-size:10px;color:var(--muted);margin:12px 0 0}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.demo-label{font-size:9px;color:#8c614d;background:var(--clay-pale);padding:4px 7px;border-radius:2px}
+.result-block{border-top:1px solid var(--line);padding:14px 0}
+.result-block h4{font-size:12px;margin:0 0 9px}
+.result-block p,.result-block li{font-size:11px;color:#66675e}
+.result-block ul{margin:0;padding-left:18px}
+.result-empty{color:var(--muted);font-size:12px;padding:25px 0}
+.result-timeline{display:grid;grid-template-columns:58px 1fr;gap:8px 10px;font-size:11px}
+.result-timeline time{color:var(--olive);font-weight:700}
+.result-timeline span{color:#56574f}
+.notice{background:#f0eee6;border-left:3px solid var(--clay);padding:13px 15px;font-size:11px;color:#68685e;margin-top:14px}
+.tech-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tech{border-top:2px solid var(--olive);padding:13px 0}
+.tech b{display:block;font-size:14px}.tech small{font-size:11px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 35px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:55px 0;gap:35px}.navlinks{display:none}
+ .section-head{display:block}.section-desc{margin-top:10px}
+ .features{grid-template-columns:1fr}.workflow{grid-template-columns:1fr}.step-arrow{transform:rotate(90deg)}
+ .demo-layout{grid-template-columns:1fr}.tech-row{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.hero-actions{align-items:flex-start;flex-direction:column}.preview{padding:15px}.section{padding:50px 0}footer{display:block}footer span{display:block;margin:4px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#"><span class="logo-mark">↗</span><span>LifePilot <span style="font-weight:400;color:var(--muted)">AI</span></span></a>
+  <div class="navlinks"><a href="#features">功能特色</a><a href="#workflow">運作方式</a><a href="#demo">體驗展示</a><a href="#about">技術架構</a></div>
+  <a class="nav-cta" href="#demo">開始規劃　↘</a>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="kicker">A calmer way to plan your day</div>
+    <h1>把生活排好，<br><em>把時間留給重要的事。</em></h1>
+    <p class="lead">LifePilot AI 是一個智慧生活規劃助理。把課業、運動、工作、社交與日常雜事交給它整理，先分析任務，再產生清楚可參考的每日安排。</p>
+    <div class="hero-actions"><a class="primary" href="#demo">體驗規劃展示　↗</a><a class="text-link" href="#workflow">了解它如何運作</a></div>
+    <div class="hero-note">PLANNING AGENT　/　TWO-STAGE WORKFLOW</div>
+  </div>
+  <div class="preview" aria-label="每日行程介面示意">
+    <div class="preview-top"><b>My day / 每日安排</b><span class="pill">規劃示意</span></div>
+    <div class="preview-date">TOMORROW　·　建議行程</div>
+    <div class="event"><time>09:00</time><div><strong>課程與學習</strong><small>固定行程</small></div><i class="dot"></i></div>
+    <div class="event"><time>12:30</time><div><strong>午餐與休息</strong><small>彈性安排</small></div><i class="dot green"></i></div>
+    <div class="event"><time>14:00</time><div><strong>健身訓練</strong><small>運動 · 60 分鐘</small></div><i class="dot clay"></i></div>
+    <div class="event"><time>16:00</time><div><strong>採買生活用品</strong><small>生活雜事</small></div><i class="dot"></i></div>
+    <div class="event"><time>19:00</time><div><strong>與朋友聚餐</strong><small>固定約定</small></div><i class="dot green"></i></div>
+    <div class="preview-foot"><span>Planner → Scheduler</span><span>Sample layout</span></div>
+  </div>
+</header>
+
+<section class="section" id="features">
+  <div class="section-head"><div><div class="overline">01 / WHAT IT DOES</div><h2>不只安排待辦事項，<br>而是整理整個生活。</h2></div><p class="section-desc">生活中的任務往往來自不同面向。LifePilot AI 將零散需求放在同一個規劃脈絡中，協助你看清楚先後順序與時間限制。</p></div>
+  <div class="features">
+    <article class="feature"><div class="feature-num">01 — ANALYZE</div><h3>拆解每一件事</h3><p>把一段自然語言需求整理成明確任務，減少遺漏。</p></article>
+    <article class="feature"><div class="feature-num">02 — PRIORITIZE</div><h3>辨認時間與優先順序</h3><p>整理固定時段、期限、預估耗時與可調整項目。</p></article>
+    <article class="feature"><div class="feature-num">03 — ORGANIZE</div><h3>生成可參考的安排</h3><p>將分析結果轉成時間順序、待辦清單與安排提醒。</p></article>
+  </div>
+  <div class="categories">
+    <span class="category"><span>01</span>課業與學習</span><span class="category"><span>02</span>運動與健身</span><span class="category"><span>03</span>工作與專案</span><span class="category"><span>04</span>社交與聚會</span><span class="category"><span>05</span>健康與休息</span><span class="category"><span>06</span>生活雜事</span>
+  </div>
+</section>
+
+<section class="section" id="workflow">
+  <div class="section-head"><div><div class="overline">02 / HOW IT WORKS</div><h2>先理解，再安排。</h2></div><p class="section-desc">LifePilot AI 採用 Planning Agent 的兩階段設計。第二階段會接收第一階段的分析結果，而不是直接從原始需求跳到行程。</p></div>
+  <div class="workflow">
+    <article class="step"><div class="step-label">STAGE 01</div><h3>Planner</h3><p>生活任務分析</p><ul><li>拆解所有活動</li><li>辨認固定時段與期限</li><li>預估所需時間</li><li>分析優先順序與可能衝突</li></ul></article>
+    <div class="step-arrow">→</div>
+    <article class="step second"><div class="step-label">STAGE 02</div><h3>Scheduler</h3><p>行程安排生成</p><ul><li>接收 Planner 分析</li><li>依時間順序安排活動</li><li>產生待辦清單與安排原因</li><li>標示假設、衝突與調整提醒</li></ul></article>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="section-head"><div><div class="overline">03 / INTERACTIVE PREVIEW</div><h2>把你的行程說出來。</h2></div><p class="section-desc">輸入一段生活需求，查看 LifePilot AI 的規劃呈現方式。此 GitHub 靜態頁面目前提供介面展示範例。</p></div>
+  <div class="demo-layout">
+    <div class="input-card">
+      <h3>今天有哪些安排？</h3><p class="sub">可以混合不同類型的生活任務。</p>
+      <textarea id="request" placeholder="例如：明天 9:00 到 12:00 上課，下午想健身一小時，還要買生活用品，晚上 19:00 跟朋友聚餐。"></textarea>
+      <div class="examples"><button class="example-btn" data-example="明天 9:00 到 12:00 上課，下午想健身一小時，還要買生活用品，晚上 19:00 跟朋友聚餐。">一般生活日</button><button class="example-btn" data-example="週六要完成兩小時報告、打掃房間、去超市買菜，下午 15:00 到 17:00 打工。">工作與雜事</button><button class="example-btn" data-example="明天 14:00 到 17:00 有課，但 14:30 又約了朋友吃飯，另外想運動一小時。">時間衝突</button></div>
+      <button class="run" id="planBtn">查看規劃展示　→</button>
+      <p class="disclaimer">目前為前端展示模式，按下按鈕會顯示示範結果，不會呼叫 AI 模型。</p>
+    </div>
+    <div class="result-card">
+      <div class="result-head"><h3>規劃結果</h3><span class="demo-label">SAMPLE OUTPUT</span></div>
+      <div id="result">
+        <div class="result-empty">輸入需求並點選「查看規劃展示」，這裡會呈現 Planner 與 Scheduler 的示範畫面。</div>
+      </div>
+    </div>
+  </div>
+  <div class="notice">說明：正式 AI 規劃仍由專案的 Python + Groq API 後端執行。此靜態 HTML 不會保存輸入內容，也不會直接連線或暴露 API Key。若要在 GitHub Pages 上提供即時 AI 規劃，需另外部署安全的後端服務，再將此介面串接。</div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><div><div class="overline">04 / BUILT WITH</div><h2>簡單的技術，清楚的分工。</h2></div><p class="section-desc">以輕量的開發架構完成兩階段規劃流程，並透過網頁介面呈現分析與安排結果。</p></div>
+  <div class="tech-row">
+    <div class="tech"><b>Python</b><small>主要程式邏輯</small></div>
+    <div class="tech"><b>Groq API</b><small>大型語言模型呼叫</small></div>
+    <div class="tech"><b>Prompt Design</b><small>Planner / Scheduler 指令設計</small></div>
+    <div class="tech"><b>Gradio</b><small>互動式應用介面</small></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;border:0">
+  <div style="background:var(--olive-pale);padding:30px 32px;display:flex;justify-content:space-between;align-items:center;gap:20px">
+    <div><div class="overline">LIFEPILOT AI</div><div style="font-size:clamp(22px,3vw,32px);font-weight:750;letter-spacing:-.04em">讓每一天，都更有方向。</div></div>
+    <a class="primary" href="#demo">開始整理生活　↗</a>
+  </div>
+</section>
+</main>
+<footer><span>© 2026 LifePilot AI · 智慧生活規劃 Agent</span><span>Plan your day. Make room for life.</span></footer>
+</div>
+<script>
+const examples = document.querySelectorAll(".example-btn");
+const input = document.getElementById("request");
+const result = document.getElementById("result");
+examples.forEach(btn => btn.addEventListener("click", () => { input.value = btn.dataset.example; input.focus(); }));
+document.getElementById("planBtn").addEventListener("click", () => {
+  const text = input.value.trim();
+  if (!text) {
+    result.innerHTML = '<div class="result-empty">請先輸入想安排的生活活動，或選擇上方範例。</div>';
+    return;
+  }
+  const hasConflict = text.includes("14:00") && text.includes("14:30");
+  result.innerHTML = `
+    <div class="result-block">
+      <h4>01 / PLANNER — 任務分析</h4>
+      <ul>
+        <li>已接收你的生活需求，準備整理所有活動。</li>
+        <li>辨認明確提供的固定時間與期限。</li>
+        <li>將未指定時間的活動標示為可彈性安排。</li>
+        <li>${hasConflict ? "偵測到可能的時間重疊，需優先確認。" : "依活動性質與時間限制整理優先順序。"}</li>
+      </ul>
+    </div>
+    <div class="result-block">
+      <h4>02 / SCHEDULER — 行程安排示意</h4>
+      <div class="result-timeline">
+        <time>09:00</time><span>固定行程／課業（依輸入內容確認）</span>
+        <time>12:00</time><span>午餐與休息（建議時段）</span>
+        <time>14:00</time><span>彈性任務／運動或工作（建議時段）</span>
+        <time>17:00</time><span>生活雜事與緩衝時間</span>
+        <time>19:00</time><span>社交活動或個人安排（依需求調整）</span>
+      </div>
+    </div>
+    <div class="notice"><b>示範提醒：</b>${hasConflict ? "你輸入的活動可能存在時間衝突，正式 AI 版本會列出衝突並提出調整建議。" : "以上時間僅用來展示結果版型，並非根據你的文字即時推算。正式版本會由 Planner 分析後交給 Scheduler 生成完整建議。"}</div>`;
+});
+</script>
+</body>
+</html>
